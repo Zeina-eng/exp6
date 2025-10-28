@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Student Management System</h1>
+    </header>
+
+    <section class="form-section" aria-labelledby="form-title">
+      <h2 id="form-title">Add Student</h2>
+      <form id="student-form" novalidate>
+        <input type="hidden" id="student-id" />
+
+        <div class="row">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required minlength="2" />
+        </div>
+
+        <div class="row">
+          <label for="roll">Roll No</label>
+          <input id="roll" name="roll" type="text" required pattern="^[A-Za-z0-9-]{1,20}$" />
+        </div>
+
+        <div class="row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+
+        <div class="row">
+          <label for="course">Course</label>
+          <input id="course" name="course" type="text" required />
+        </div>
+
+        <div class="row">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" min="15" max="100" required />
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="save-btn">Save</button>
+          <button type="button" id="cancel-btn" class="secondary">Cancel</button>
+        </div>
+
+        <div id="form-errors" class="errors" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <h2>Students</h2>
+      <div id="status" class="muted">Loading...</div>
+      <table id="students-table">
+        <thead>
+          <tr>
+            <th>Name</th><th>Roll No</th><th>Email</th><th>Course</th><th>Age</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody><!-- rows inserted by JS --></tbody>
+      </table>
+    </section>
+
+    <footer>
+      <small>Frontend expects REST API at <code>/api/students</code></small>
+    </footer>
+  </div>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
